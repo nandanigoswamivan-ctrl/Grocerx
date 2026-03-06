@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width,
+    initial-scale=1.0">
+  <title>GrocerX</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"  rel="stylesheet">
+  <style>
+  
+  
+  *{margin:0;padding:
+    0;box-sizing:border-box;font-family:Inter, Sans-serif;}
+  
+  body{
+    background:#f6f7fb;
+    color:#111 ;
+  }
+  
+  /* HEADER */
+  .header{
+    background:linear-gradient(135deg,#16a34a,#22c55e) ;
+    padding:25px;
+    border-bottom-left-radius:28px;
+    border-bottom-right-radius:28px;
+    color:white;
+    box-shadow:0 8px 25px rgba(0,0,0,0.15):
+    position:relative;
+    overflow:hidden;
+  }
+  
+  .header: : after{
+    content:"";
+    position:absolute;
+    width:200%;
+    height:200%;
+    background:rgba(255,255,255,0.08);
+    transform:rotate(25deg);
+    top:-80%;
+    left:-40%;
+  }
+  
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    z-index:2;
+    position:relative;
+  }
+ 
+ 
+
+.logo{
+width:46px;height:46px;
+background:white;
+border-radius:14px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:700;
+color:#16a34a;
+}
+
+.search{
+margin-top:15px;
+position:relative;
+}
+
+.search input{
+width:100%;
+padding:14px 16px;
+border-radius:14px;
+border:none;
+outline:none;
+font-size:14px;
+}
+
+/* CATEGORIES */
+.categories{
+display:flex;
+gap:12px;
+overflow-x:auto;
+padding:18px 14px 10px;
+}
+
+.cat{
+min-width:88px;
+background:white;
+border-radius:16px;
+padding:12px;
+text-align:center;
+box-shadow:0 4px 14px rgba(0,0,0,0.08);
+transition:0.25s;
+}
+
+.cat:hover{
+transform:translateY(-4px);
+box-shadow:0 8px 20px rgba(0,0,0,0.12);
+}
+
+.cat span{
+font-size:22px;
+display:block;
+}
+
+.cat p{
+font-size:12px;
+margin-top:4px;
+}
+
+/* SECTION */
+.section{
+padding:14px;
+}
+
+.section h5{
+font-size:18px;
+margin-bottom:10px;
+}
+
+/* PRODUCT GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:14px;
+}
+
+.card{
+background:white;
+border-radius:18px;
+padding:10px;
+box-shadow:0 6px 18px rgba(0,0,0,0.08);
+transition:0.25s;
+position:relative;
+overflow:hidden;
+}
+
+.card:hover{
+transform:translateY(-6px);
+}
+
+.card img{
+width:100%;
+height:110px;
+object-fit:contain;
+}
+
+.title{
+font-size:14px;
+margin-top:6px;
+font-weight:600;
+}
+
+.priceRow{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-top:6px;
+}
+
+.price{
+color:#16a34a;
+font-weight:700;
+}
+
+.add{
+background:#16a34a;
+color:white;
+border:none;
+border-radius:10px;
+padding:6px 10px;
+font-size:12px;
+cursor:pointer;
+transition:0.2s;
+}
+
+.add:hover{
+background:#15803d;
+}
+
+/* FLOAT CART */
+.cart{
+position:fixed;
+bottom:18px;
+right:18px;
+background:#16a34a;
+color:white;
+width:56px;height:56px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:22px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.badge{
+position:absolute;
+top:-4px;
+right:-4px;
+background:red;
+color:white;
+font-size:11px;
+width:18px;height:18px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+</style>
+</head>
+<body>
+
+<div class="header">
+<div class="brand">
+<div class="logo">G</div>
+<div>
+<div style="font-weight:700">GrocerX India </div>
+<div style="font-size:12px;opacity:.9">Fastest delivery</div>
+</div>
+</div>
+
+<div class="search">
+<input placeholder="Search groceries...">
+</div>
+</div>
+
+<div class="categories">
+<div class="cat"><span>🍟</span><p>Snacks</p></div>
+<div class="cat"><span>🥤</span><p>Drinks</p></div>
+<div class="cat"><span>🌶</span><p>Spices</p></div>
+<div class="cat"><span>🥛</span><p>Dairy</p></div>
+<div class="cat"><span>🍎</span><p>Fruits</p></div>
+<div class="cat"><span>🧼</span><p>Care</p></div>
+<div class="cat"><span>🫙</span><p>open box</p></div>
+</div>
+
+<div class="section">
+<h3>Bestsellers</h3>
+<div class="grid" id="grid"></div>
+</div>
+
+<div class="cart">
+🛒
+<div class="badge" id="count">0</div>
+</div>
+
+<script>
+
+const items = [
+"Lays","Kurkure","Maggi","Coke","Pepsi","Milk","Butter","Cheese",
+"Apple","Banana","Tomato","Potato","Onion","Rice","Salt",
+"Shampoo","Soap","Toothpaste","Detergent","Biscuits",
+"Bread","Eggs","Oil","Sugar","Tea","Coffee","Paneer",
+"Chili","Turmeric","Coriander","Pickle","Juice",
+"Water","IceCream","Yogurt","Garlic","Ginger",
+"BodyLotion","Handwash","EnergyDrink"
+];
+
+let cart=0;
+const grid=document.getElementById("grid");
+
+items.forEach(p=>{
+let el=document.createElement("div");
+el.className="card";
+el.innerHTML=`
+<img src="https://source.unsplash.com/200x200/?${p}">
+<div class="title">${p}</div>
+<div class="priceRow">
+<div class="price">₹${Math.floor(Math.random()*90)+10}</div>
+<button class="add">Add</button>
+</div>`;
+grid.appendChild(el);
+});
+
+document.querySelectorAll(".add").forEach(btn=>{
+btn.onclick=()=>{
+cart++;
+document.getElementById("count").innerText=cart;
+};
+});
+
+</script>
+
+</body>
+</html>
+    
